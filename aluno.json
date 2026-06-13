@@ -1,0 +1,13 @@
+{
+  "matricula": "26100800",
+  "curso": "Engenharia de Software",
+  "semestre": 6,
+  "disciplinas": [
+    {
+      "nome": "POO",
+      "notas": []
+    }
+  ],
+  "nome": "Arthur",
+  "email": "arthur.fbrandao@a.ucb.br"
+}

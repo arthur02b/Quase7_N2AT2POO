@@ -13,4 +13,8 @@ public class Validador {
     public static boolean semestreValido(int semestre) {
         return semestre >= 1 && semestre <= 8;
     }
+
+    public static double parsearDouble(String texto) {
+        return Double.parseDouble(texto.replace(",", "."));
+    }
 }

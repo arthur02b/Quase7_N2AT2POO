@@ -46,9 +46,33 @@ public class AlunoController {
         alunoDao.salvar(aluno);
     }
 
+    public void editarDisciplina(int indice, String novoNome) {
+        aluno.getDisciplinas().get(indice).setNome(novoNome);
+        alunoDao.salvar(aluno);
+    }
+
+    public void excluirDisciplina(int indice) {
+        aluno.getDisciplinas().remove(indice);
+        alunoDao.salvar(aluno);
+    }
+
     public void adicionarNota(int indiceDisciplina, String descricao, double valor) {
         Disciplina disciplina = aluno.getDisciplinas().get(indiceDisciplina);
         disciplina.adicionarNota(new Nota(descricao, valor));
+        alunoDao.salvar(aluno);
+    }
+
+    public void editarNota(int indiceDisciplina, int indiceNota, String novaDescricao, double novoValor) {
+        Disciplina disciplina = aluno.getDisciplinas().get(indiceDisciplina);
+        Nota nota = disciplina.getNotas().get(indiceNota);
+        nota.setDescricao(novaDescricao);
+        nota.setValor(novoValor);
+        alunoDao.salvar(aluno);
+    }
+
+    public void excluirNota(int indiceDisciplina, int indiceNota) {
+        Disciplina disciplina = aluno.getDisciplinas().get(indiceDisciplina);
+        disciplina.getNotas().remove(indiceNota);
         alunoDao.salvar(aluno);
     }
 
@@ -66,8 +90,9 @@ public class AlunoController {
     public void exibirNotas(int indiceDisciplina) {
         Disciplina disciplina = aluno.getDisciplinas().get(indiceDisciplina);
         System.out.println("\nDisciplina: " + disciplina.getNome());
-        for (Nota nota : disciplina.getNotas()) {
-            System.out.println(nota.getDescricao() + ": " + nota.getValor());
+        for (int i = 0; i < disciplina.getNotas().size(); i++) {
+            Nota nota = disciplina.getNotas().get(i);
+            System.out.println("[" + i + "] " + nota.getDescricao() + ": " + nota.getValor());
         }
         System.out.printf("Total atual: %.2f%n", disciplinaService.calcularTotal(disciplina));
         System.out.printf("Falta para o 7: %.2f%n", disciplinaService.quantoFaltaParaSete(disciplina));

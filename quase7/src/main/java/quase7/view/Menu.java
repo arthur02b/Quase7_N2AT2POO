@@ -103,8 +103,12 @@ public class Menu {
         System.out.println("1. Ver meus dados");
         System.out.println("2. Cadastrar disciplina");
         System.out.println("3. Ver minhas disciplinas");
-        System.out.println("4. Adicionar nota em uma disciplina");
-        System.out.println("5. Ver notas de uma disciplina");
+        System.out.println("4. Editar disciplina");
+        System.out.println("5. Excluir disciplina");
+        System.out.println("6. Adicionar nota em uma disciplina");
+        System.out.println("7. Ver notas de uma disciplina");
+        System.out.println("8. Editar nota");
+        System.out.println("9. Excluir nota");
         System.out.println("0. Sair");
         System.out.print("Escolha: ");
         String opcao = scanner.nextLine();
@@ -122,10 +126,22 @@ public class Menu {
                 menuPrincipal();
                 break;
             case "4":
-                adicionarNota();
+                editarDisciplina();
                 break;
             case "5":
+                excluirDisciplina();
+                break;
+            case "6":
+                adicionarNota();
+                break;
+            case "7":
                 verNotas();
+                break;
+            case "8":
+                editarNota();
+                break;
+            case "9":
+                excluirNota();
                 break;
             case "0":
                 System.out.println("\nAté logo! ;)\n");
@@ -151,6 +167,47 @@ public class Menu {
         menuPrincipal();
     }
 
+    private void editarDisciplina() {
+        controller.exibirDisciplinas();
+
+        if (controller.getAluno().getDisciplinas().isEmpty()) {
+            menuPrincipal();
+            return;
+        }
+
+        System.out.print("Escolha o número da disciplina para editar: ");
+        int indice = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Novo nome da disciplina: ");
+        String novoNome = scanner.nextLine();
+
+        if (!Validador.textoValido(novoNome)) {
+            System.out.println("Nome inválido!");
+            editarDisciplina();
+            return;
+        }
+
+        controller.editarDisciplina(indice, novoNome);
+        System.out.println("Disciplina atualizada com sucesso!");
+        menuPrincipal();
+    }
+
+    private void excluirDisciplina() {
+        controller.exibirDisciplinas();
+
+        if (controller.getAluno().getDisciplinas().isEmpty()) {
+            menuPrincipal();
+            return;
+        }
+
+        System.out.print("Escolha o número da disciplina para excluir: ");
+        int indice = Integer.parseInt(scanner.nextLine());
+
+        controller.excluirDisciplina(indice);
+        System.out.println("Disciplina excluída com sucesso!");
+        menuPrincipal();
+    }
+
     private void adicionarNota() {
         controller.exibirDisciplinas();
 
@@ -162,7 +219,7 @@ public class Menu {
         System.out.print("Escolha o número da disciplina: ");
         int indice = Integer.parseInt(scanner.nextLine());
 
-        System.out.print("Descrição da nota (ex: Prova 1, Trabalho): ");
+        System.out.print("Título: ");
         String descricao = scanner.nextLine();
 
         if (!Validador.textoValido(descricao)) {
@@ -171,8 +228,8 @@ public class Menu {
             return;
         }
 
-        System.out.print("Valor da nota (0 a 10): ");
-        double valor = Double.parseDouble(scanner.nextLine());
+        System.out.print("Nota: ");
+        double valor = Validador.parsearDouble(scanner.nextLine());
 
         if (!Validador.notaValida(valor)) {
             System.out.println("Nota inválida! Digite entre 0 e 10.");
@@ -196,6 +253,66 @@ public class Menu {
         System.out.print("Escolha o número da disciplina: ");
         int indice = Integer.parseInt(scanner.nextLine());
         controller.exibirNotas(indice);
+        menuPrincipal();
+    }
+
+    private void editarNota() {
+        controller.exibirDisciplinas();
+
+        if (controller.getAluno().getDisciplinas().isEmpty()) {
+            menuPrincipal();
+            return;
+        }
+
+        System.out.print("Escolha o número da disciplina: ");
+        int indiceDisciplina = Integer.parseInt(scanner.nextLine());
+
+        controller.exibirNotas(indiceDisciplina);
+
+        System.out.print("Escolha o número da nota para editar: ");
+        int indiceNota = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Nova descrição da nota: ");
+        String novaDescricao = scanner.nextLine();
+
+        if (!Validador.textoValido(novaDescricao)) {
+            System.out.println("Descrição inválida!");
+            editarNota();
+            return;
+        }
+
+        System.out.print("Novo valor da nota (0 a 10): ");
+        double novoValor = Validador.parsearDouble(scanner.nextLine());
+
+        if (!Validador.notaValida(novoValor)) {
+            System.out.println("Nota inválida! Digite entre 0 e 10.");
+            editarNota();
+            return;
+        }
+
+        controller.editarNota(indiceDisciplina, indiceNota, novaDescricao, novoValor);
+        System.out.println("Nota atualizada com sucesso!");
+        menuPrincipal();
+    }
+
+    private void excluirNota() {
+        controller.exibirDisciplinas();
+
+        if (controller.getAluno().getDisciplinas().isEmpty()) {
+            menuPrincipal();
+            return;
+        }
+
+        System.out.print("Escolha o número da disciplina: ");
+        int indiceDisciplina = Integer.parseInt(scanner.nextLine());
+
+        controller.exibirNotas(indiceDisciplina);
+
+        System.out.print("Escolha o número da nota para excluir: ");
+        int indiceNota = Integer.parseInt(scanner.nextLine());
+
+        controller.excluirNota(indiceDisciplina, indiceNota);
+        System.out.println("Nota excluída com sucesso!");
         menuPrincipal();
     }
 }

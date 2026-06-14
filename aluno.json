@@ -5,6 +5,19 @@
   "disciplinas": [
     {
       "nome": "POO",
+      "notas": [
+        {
+          "descricao": "N1AT3",
+          "valor": 1.25
+        },
+        {
+          "descricao": "N1AT1",
+          "valor": 2.0
+        }
+      ]
+    },
+    {
+      "nome": "SO",
       "notas": []
     }
   ],

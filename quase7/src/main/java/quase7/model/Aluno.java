@@ -51,6 +51,6 @@ public class Aluno extends Pessoa {
         System.out.println("Email: " + getEmail());
         System.out.println("Matrícula: " + matricula);
         System.out.println("Curso: " + curso);
-        System.out.println("Semestre: " + semestre);
+        System.out.println("Semestre: " + semestre + "º");
     }
 }

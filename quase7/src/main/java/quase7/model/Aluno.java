@@ -3,7 +3,7 @@ package quase7.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Aluno extends Pessoa {
+public class Aluno extends Pessoa implements Exibivel {
     private String matricula;
     private String curso;
     private int semestre;

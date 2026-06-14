@@ -16,10 +16,10 @@ public class Menu {
 
     public void iniciar() {
         System.out.println("   Bem-vindo ao Quase7 ");
-        System.out.println("Até porque 6.9 não é 7, né?");
-        System.out.println("Digite uma opção:");
-        System.out.println("1. Já tenho cadastro");
-        System.out.println("2. Primeiro acesso");
+        //System.out.println("Até porque 6.9 não é 7, né?");
+        System.out.println("Escolha uma opção:");
+        System.out.println("1. Já cadastrado    (Login)");
+        System.out.println("2. Primeiro acesso  (Cadastro)");
         System.out.print("Escolha: ");
         String opcao = scanner.nextLine();
 
@@ -87,7 +87,7 @@ public class Menu {
         int semestre = Integer.parseInt(scanner.nextLine());
 
         if (!Validador.semestreValido(semestre)) {
-            System.out.println("Semestre inválido! Digite entre 1 e 8.");
+            System.out.println("Semestre inválido! ");
             cadastrar();
             return;
         }

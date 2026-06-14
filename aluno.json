@@ -1,26 +1,8 @@
 {
-  "matricula": "26100800",
+  "matricula": "123456",
   "curso": "Engenharia de Software",
   "semestre": 6,
-  "disciplinas": [
-    {
-      "nome": "POO",
-      "notas": [
-        {
-          "descricao": "N1AT3",
-          "valor": 1.25
-        },
-        {
-          "descricao": "N1AT1",
-          "valor": 2.0
-        }
-      ]
-    },
-    {
-      "nome": "SO",
-      "notas": []
-    }
-  ],
+  "disciplinas": [],
   "nome": "Arthur",
-  "email": "arthur.fbrandao@a.ucb.br"
+  "email": "email@a.ucb.br"
 }
